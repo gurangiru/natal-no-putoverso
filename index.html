@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10291f"><meta name="description" content="Uma árvore de Natal feita com os amigos do Putoverso.">
+<meta name="theme-color" content="#24140f"><meta name="description" content="Uma sala de Natal cheia de carinho, com os amigos do Putoverso.">
 <title>Natal no Putoverso 🎄</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
@@ -12,27 +12,38 @@
 <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
 <header class="topbar"><div class="brand-mark">✦</div><div><p class="eyebrow">UMA CELEBRAÇÃO DO PUTOVERSO</p><h1>Natal no <span>Putoverso</span></h1></div><div class="season-pill">Edição 2026</div></header>
 <main>
-<section class="intro"><p class="kicker">✧ Uma árvore, muitas histórias ✧</p><h2>Nossos amigos viraram<br><em>enfeites de Natal!</em></h2><p class="intro-copy">Cada miniatura guarda um pouquinho da personalidade de quem faz parte dessa comunidade. E essa árvore ainda vai crescer. 💚</p></section>
-<section class="controls" aria-label="Controles da árvore">
+<section class="intro"><p class="kicker">✧ Uma sala, muitas histórias ✧</p><h2>O Natal chegou<br><em>à casa do Putoverso!</em></h2><p class="intro-copy">Puxe uma cadeira, pegue um biscoito e venha visitar nossa sala. Cada cantinho tem um amigo especial. 💚</p></section>
+<section class="controls" aria-label="Controles da decoração">
 <button id="lightsBtn" class="control-btn active" type="button">✧ Luzes acesas</button>
-<button id="snowBtn" class="control-btn active" type="button">❄ Neve ligada</button>
+<button id="snowBtn" class="control-btn active" type="button">❄ Neve na janela</button>
 <button id="namesBtn" class="control-btn active" type="button">♡ Nomes visíveis</button>
 <button id="pngBtn" class="control-btn export" type="button">↓ Salvar PNG</button>
 <button id="gifBtn" class="control-btn export" type="button">✦ Criar GIF</button>
 </section>
-<section id="captureArea" class="tree-scene" aria-label="Árvore de Natal do Putoverso">
-<div class="scene-glow"></div><div class="star-top">★</div><div class="tree tree-back"></div><div class="tree tree-mid"></div><div class="tree tree-front"></div><div class="tree-trunk"></div>
-<div class="garland garland-one"></div><div class="garland garland-two"></div><div class="garland garland-three"></div>
-<div class="tree-lights" id="treeLights"></div>
-<div class="ornaments" id="ornaments"></div>
-<div class="snow-layer" id="snowLayer"></div>
-<div class="tree-base"><span>✦</span><strong>PUTOVERSO</strong><span>✦</span></div>
+<section id="captureArea" class="room-scene" aria-label="Sala de Natal do Putoverso">
+<div class="room-wall"></div>
+<div class="window"><div class="window-pane"></div><div class="window-snow" id="windowSnow"></div></div>
+<div class="background-tree"><div class="tree-star">★</div><div class="tree-baubles"></div><div class="tree-lights" id="treeLights"></div></div>
+<div class="wreath wreath-left">✦</div><div class="wreath wreath-right">❄</div>
+<div class="room-heading"><span>✧ LAR, DOCE LAR ✧</span><strong>Feliz Natal!</strong></div>
+<div class="mantel-zone">
+<div class="mantel-garland">✦ ❧ ✦ ❧ ✦ ❧ ✦ ❧ ✦</div>
+<div class="mantel-figures" id="mantelFigures"></div>
+<div class="mantel-top"></div>
+<div class="mantel-front"><span class="mantel-holly">❧</span><div class="putoverso-sign"><span>✦</span><strong>PUTOVERSO</strong><span>✦</span></div><span class="mantel-holly right">❧</span></div>
+<div class="mantel-lights" id="mantelLights"></div>
+<div class="stockings"><div class="stocking red">🎄</div><div class="stocking green">❄</div><div class="stocking red small">★</div></div>
+</div>
+<div class="fireplace"><div class="fireplace-opening"><div class="fire-glow"></div><div class="flame flame-one"></div><div class="flame flame-two"></div><div class="flame flame-three"></div><div class="logs"></div></div></div>
+<div class="hearth-decor"><span>🎁</span><span>🍪</span><span>🎁</span></div>
+<div class="cookie-plate"><span>🍪</span><span>🍪</span><span>🍪</span></div>
+<div class="room-snow" id="snowLayer"></div>
 <div class="scene-caption">Feito com carinho, para compartilhar. <span>♥</span></div>
 </section>
-<section class="collection"><div class="section-heading"><div><p class="eyebrow">NOSSA COLEÇÃO</p><h2>Pequenos grandes amigos</h2></div><span id="countLabel" class="count">10 miniaturas</span></div><div id="collectionGrid" class="collection-grid"></div><p class="future-note">Ainda tem espaço nos galhos para novos amigos. ✨</p></section>
+<section class="collection"><div class="section-heading"><div><p class="eyebrow">NOSSA COLEÇÃO</p><h2>Pequenos grandes amigos</h2></div><span id="countLabel" class="count">10 miniaturas</span></div><div id="collectionGrid" class="collection-grid"></div><p class="future-note">Sempre cabe mais um amigo nessa sala. ✨</p></section>
 </main>
 <footer>Feito com carinho para o <strong>Putoverso</strong> · Natal 2026</footer>
-<div id="modal" class="modal" aria-hidden="true"><div class="modal-backdrop" data-close></div><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalName"><button class="modal-close" type="button" aria-label="Fechar" data-close>×</button><img id="modalImage" alt=""><div class="modal-info"><p class="eyebrow">ENFEITE DO PUTOVERSO</p><h3 id="modalName"></h3><p id="modalNote"></p></div></div></div>
+<div id="modal" class="modal" aria-hidden="true"><div class="modal-backdrop" data-close></div><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalName"><button class="modal-close" type="button" aria-label="Fechar" data-close>×</button><img id="modalImage" alt=""><div class="modal-info"><p class="eyebrow">AMIGO DO PUTOVERSO</p><h3 id="modalName"></h3><p id="modalNote"></p></div></div></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gif.js.optimized/dist/gif.js"></script>
