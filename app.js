@@ -8,7 +8,7 @@ const friends = [
  {id:'marbella',name:'Marbella',type:'Miniatura com base',note:'Cachos volumosos, vestido preto e detalhes dourados em uma composição glamourosa.',image:'assets/personagens/marbella.webp',x:70,y:65},
  {id:'videl',name:'Videl',type:'Miniatura com base',note:'Uma pose de ação com luvas de combate, botinhas e muita atitude.',image:'assets/personagens/videl.webp',x:38,y:81},
  {id:'alpaca-colorida',name:'Alpaca Colorida',type:'Miniatura com base',note:'Um arco-íris de lã colorida, cachecol vibrante e uma estrelinha dourada.',image:'assets/personagens/alpaca-colorida.webp',x:62,y:81},
- {id:'cavalo-mijao',name:'Cavalo Mijão',type:'Miniatura com base',note:'Pelagem escura, orelhas em pé e aquele sorrisão inesquecível.',image:'assets/personagens/cavalo-mijao.webp',x:50,y:94}
+ {id:'cavalo-mijao',name:'Cavalo Mijão',type:'Miniatura com base',note:'Pelagem escura, orelhas em pé e aquele sorrisão inesquecível.',image:'assets/personagens/cavalo-mijao.webp',x:82,y:83}
 ];
 const $=s=>document.querySelector(s); const ornaments=$('#ornaments'),grid=$('#collectionGrid'),modal=$('#modal');
 function openFriend(f){$('#modalImage').src=f.image;$('#modalImage').alt='Miniatura de '+f.name;$('#modalName').textContent=f.name;$('#modalNote').textContent=f.note;modal.classList.add('open');modal.setAttribute('aria-hidden','false')}
@@ -16,7 +16,7 @@ function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hi
 friends.forEach((f,i)=>{const el=document.createElement('button');el.className='ornament';el.type='button';el.style.left=f.x+'%';el.style.top=f.y+'%';el.style.animationDelay=(-i*.37)+'s';el.setAttribute('aria-label','Ver '+f.name);el.innerHTML=`<img src="${f.image}" alt=""><span class="tag">${f.name}</span>`;el.addEventListener('click',()=>openFriend(f));ornaments.append(el);
  const card=document.createElement('button');card.className='friend-card';card.type='button';card.innerHTML=`<img src="${f.image}" alt=""><h3>${f.name}</h3><p>${f.type}</p>`;card.addEventListener('click',()=>openFriend(f));grid.append(card);
 });$('#countLabel').textContent=friends.length+' miniaturas';
-$('#treeLights').innerHTML=Array.from({length:46},(_,i)=>{const row=Math.floor(i/8),col=i%8;const left=12+col*10+(row%2?3:0),top=8+row*18+(col%2?4:0);return `<i class="light" style="left:${left}%;top:${top}%;animation-delay:${(i%7)*-.23}s"></i>`}).join('');
+$('#treeLights').innerHTML=Array.from({length:100},(_,i)=>{const row=Math.floor(i/10),col=i%10;const spread=5+row*1.05;const left=50+(col-4.5)*spread;const top=4+row*9.5+(col%2?2:0);return `<i class="light" style="left:${left}%;top:${top}%;animation-delay:${(i%11)*-.19}s"></i>`}).join('');
 $('#snowLayer').innerHTML=Array.from({length:34},(_,i)=>`<span class="flake" style="left:${(i*37)%100}%;font-size:${8+(i%4)*3}px;animation-duration:${5+(i%7)}s;animation-delay:${-(i%9)}s">${i%3?'❄':'·'}</span>`).join('');
 $('#lightsBtn').onclick=()=>{document.body.classList.toggle('lights-off');$('#lightsBtn').classList.toggle('active');$('#lightsBtn').textContent=document.body.classList.contains('lights-off')?'✧ Luzes apagadas':'✧ Luzes acesas'};
 $('#snowBtn').onclick=()=>{document.body.classList.toggle('snow-off');$('#snowBtn').classList.toggle('active');$('#snowBtn').textContent=document.body.classList.contains('snow-off')?'❄ Neve desligada':'❄ Neve ligada'};
